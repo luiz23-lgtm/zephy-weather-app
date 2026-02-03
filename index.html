@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zephy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="./src/styles/style.css">
+    <link rel="icon" href="./src/img/zephy_logo.png" type="image/png">
+    <meta name="theme-color" content="#3b83f6">
+</head>
+
+<body>
+
+    <div id="container">
+
+        <form id="search">
+            <i class="fa-solid fa-location-dot"></i>
+            <input type="search" id="city_name" placeholder="Buscar cidade">
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
+
+        
+        <div id="weather">
+            <h1 id="title"></h1>
+
+            <div id="temp">
+                <img id="temp_img" src="" alt="Clima">
+
+                <div>
+                    <p id="temp-value"></p>
+                    <p id="temp_description"></p>
+                </div>
+            </div>
+
+            <div id="other_infos">
+
+                <div class="info">
+                    <i id="temp_max_icon" class="fa-solid fa-temperature-high"></i>
+                    <div>
+                        <h2>Temp. Máx</h2>
+                        <p id="temp_max"></p>
+                    </div>
+                </div>
+
+                <div class="info">
+                    <i id="temp_min_icon" class="fa-solid fa-temperature-low"></i>
+                    <div>
+                        <h2>Temp. Mín</h2>
+                        <p id="temp_min"></p>
+                    </div>
+                </div>
+
+                <div class="info">
+                    <i id="humidity_icon" class="fa-solid fa-droplet"></i>
+                    <div>
+                        <h2>Umidade</h2>
+                        <p id="humidity"></p>
+                    </div>
+                </div>
+
+                <div class="info">
+                    <i id="wind_icon" class="fa-solid fa-wind"></i>
+                    <div>
+                        <h2>Vento</h2>
+                        <p id="wind"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+      
+        <div id="error-box" style="display:none; text-align:center;">
+            <img id="error-img" src="" alt="Erro" width="200">
+            <p id="error-text"></p>
+        </div>
+
+    </div>
+
+    <script src="./src/js/app.js"></script>
+</body>
+
+</html>

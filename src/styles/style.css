@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-blue: #3b83f6;
+    --secondary-blue: #4a7dff;
+    --gradient-card: linear-gradient(90deg, #5a7cdc, #606dde);
+    --bg-light: #f0f8ff;
+    --white: #ffffff;
+    --text-dark: #333;
+    --shadow: 0 10px 25px rgba(0,0,0,0.2);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(var(--primary-blue), var(--secondary-blue));
+    padding: 20px; 
+}
+
+
+#container {
+    width: 100%;
+    max-width: 350px;
+    min-width: 280px;
+    background: var(--bg-light);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+
+#search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 10px 14px;
+    background: var(--white);
+    transition: var(--transition);
+}
+
+#search input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-size: 15px;
+    color: var(--text-dark);
+}
+
+#search input:focus {
+    outline: none;
+}
+
+#search button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-blue);
+    font-size: 18px;
+    transition: var(--transition);
+}
+
+#search button:hover {
+    transform: scale(1.1);
+}
+
+
+#weather {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+#weather.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+
+#temp {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: var(--gradient-card);
+    color: var(--white);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+#temp_img {
+    width: 80px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+
+.temp-info {
+    text-align: center;
+}
+
+#temp-value {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+#temp_description {
+    font-size: 14px;
+    text-transform: capitalize;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+
+#other_infos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.info {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.info:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.info h2 {
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info p {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* ÍCONES */
+.info i {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+#temp_max_icon { color: #ef4444; }
+#temp_min_icon { color: #3b82f6; }
+#humidity_icon { color: #0ea5e9; }
+#wind_icon { color: #8b5cf6; }
+
+
+#error-box {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+#error-img {
+    width: 100%;
+    max-width: 200px;
+    margin-bottom: 10px;
+}
+
+#error-text {
+    font-size: 14px;
+    color: #ef4444;
+    font-weight: 600;
+}
+
+
+
+
+@media (max-width: 320px) {
+    #container {
+        padding: 15px;
+    }
+    
+    #temp-value {
+        font-size: 36px;
+    }
+    
+    #other_infos {
+        gap: 8px;
+    }
+    
+    .info p {
+        font-size: 12px;
+    }
+}
+
+
+@media (min-width: 768px) {
+    #container {
+        max-width: 400px;
+        padding: 30px;
+    }
+    
+    #temp {
+        padding: 25px;
+    }
+}
